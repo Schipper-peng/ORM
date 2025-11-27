@@ -26,4 +26,10 @@ public class UserServiceImp implements UserService {
       return userDao.listUsers();
    }
 
+    @Transactional(readOnly = true)
+    @Override
+    public void getByModelAndSeries(String model, int series) {
+        System.out.println(userDao.getByModelAndSeries(model, series));
+    }
+
 }
